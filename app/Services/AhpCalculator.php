@@ -45,7 +45,7 @@ final class AhpCalculator
     /**
      * Menjalankan seluruh tahapan perhitungan AHP konvensional (PRD §4 & Blueprint §4).
      *
-     * @param  array<int, array{nama: string, jenis: string}>  $kriteria
+     * @param  array<int, array{nama: string}>  $kriteria
      * @param  array<int, array{nama: string}>  $alternatif
      * @param  array<int, array<int, string|int|float>>  $matriksKriteriaAtas
      * @param  array<int, array<int, array<int, string|int|float>>>  $matriksAlternatifAtas
@@ -121,7 +121,6 @@ final class AhpCalculator
                 'indeks' => $idx,
                 'kode' => 'C' . ($idx + 1),
                 'nama' => $k['nama'],
-                'jenis' => strtolower($k['jenis']),
                 'bobot' => $hasilKriteria['bobot'][$idx],
             ];
         }
@@ -195,7 +194,7 @@ final class AhpCalculator
     /**
      * Menghitung matriks perbandingan kriteria.
      *
-     * @param  array<int, array{nama: string, jenis: string}>  $kriteria
+     * @param  array<int, array{nama: string}>  $kriteria
      * @param  array<int, array<int, string|int|float>>  $matriksKriteriaAtas
      * @return array<string, mixed>
      */
@@ -206,7 +205,6 @@ final class AhpCalculator
             $label[] = [
                 'kode' => 'C' . ($idx + 1),
                 'nama' => $k['nama'],
-                'jenis' => strtolower($k['jenis']),
             ];
         }
 
@@ -220,7 +218,7 @@ final class AhpCalculator
     /**
      * Menghitung seluruh matriks perbandingan alternatif untuk tiap kriteria.
      *
-     * @param  array<int, array{nama: string, jenis: string}>  $kriteria
+     * @param  array<int, array{nama: string}>  $kriteria
      * @param  array<int, array{nama: string}>  $alternatif
      * @param  array<int, array<int, array<int, string|int|float>>>  $matriksAlternatifAtas
      * @return array<int, array<string, mixed>>
@@ -248,7 +246,6 @@ final class AhpCalculator
             $detailMatriks['indeks_kriteria'] = $kIdx;
             $detailMatriks['kode_kriteria'] = $kodeKriteria;
             $detailMatriks['nama_kriteria'] = $k['nama'];
-            $detailMatriks['jenis_kriteria'] = strtolower($k['jenis']);
 
             $hasil[$kIdx] = $detailMatriks;
         }
@@ -362,7 +359,7 @@ final class AhpCalculator
     /**
      * Menghitung agregasi skor akhir Σ (bobot kriteria × bobot lokal) dan peringkat.
      *
-     * @param  array<int, array{nama: string, jenis: string}>  $kriteria
+     * @param  array<int, array{nama: string}>  $kriteria
      * @param  array<int, array{nama: string}>  $alternatif
      * @param  array<int, float>  $bobotKriteria
      * @param  array<int, array<string, mixed>>  $hasilAlternatif
@@ -393,7 +390,6 @@ final class AhpCalculator
                     'indeks_kriteria' => $kIdx,
                     'kode_kriteria' => 'C' . ($kIdx + 1),
                     'nama_kriteria' => $k['nama'],
-                    'jenis_kriteria' => strtolower($k['jenis']),
                     'bobot_kriteria' => $bk,
                     'bobot_lokal' => $bl,
                     'hasil_kali' => $hasilKali,

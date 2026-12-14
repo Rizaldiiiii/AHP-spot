@@ -38,7 +38,9 @@ test('halaman utama terbuka dengan data contoh dalam Bahasa Indonesia tanpa logi
         ->assertSee('Dekat perkantoran')
         ->assertSee('Muat data contoh')
         ->assertSee('Reset')
-        ->assertSee('Hitung AHP');
+        ->assertSee('Hitung AHP')
+        ->assertDontSee('kriteria-jenis-')
+        ->assertDontSee('Cost (Biaya / Beban)');
 });
 
 test('POST /hitung dengan data contoh menghasilkan skor akhir dan peringkat sesuai spesifikasi KF-05', function () {
@@ -58,7 +60,8 @@ test('POST /hitung dengan data contoh menghasilkan skor akhir dan peringkat sesu
         ->assertSee('0,1151')
         ->assertSee('0,0823')
         ->assertSee('0,0577')
-        ->assertSee('Lihat perhitungan detail');
+        ->assertSee('Lihat perhitungan detail')
+        ->assertDontSee('kriteria-jenis-');
 });
 
 test('POST /hitung memblokir skor akhir dan menampilkan nama matriks serta nilai CR bila CR > 0,10', function () {
@@ -79,8 +82,8 @@ test('batas minimum 2 kriteria dan 2 alternatif serta batas maksimum 10 kriteria
     // Uji batas bawah 2 kriteria / 2 alternatif
     $responsMin = $this->post('/hitung', [
         'kriteria' => [
-            ['nama' => 'Biaya sewa', 'jenis' => 'cost'],
-            ['nama' => 'Arus pengunjung', 'jenis' => 'benefit'],
+            ['nama' => 'Biaya sewa'],
+            ['nama' => 'Arus pengunjung'],
         ],
         'alternatif' => [
             ['nama' => 'Lokasi Satu'],
@@ -103,7 +106,6 @@ test('batas minimum 2 kriteria dan 2 alternatif serta batas maksimum 10 kriteria
     for ($k = 1; $k <= 10; $k++) {
         $kriteria10[] = [
             'nama' => 'Kriteria Ke-' . $k,
-            'jenis' => $k % 2 === 0 ? 'benefit' : 'cost',
         ];
         $matriksAlt10[$k - 1] = buatMatriksIdentitasAtas(6);
     }
@@ -129,7 +131,7 @@ test('batas minimum 2 kriteria dan 2 alternatif serta batas maksimum 10 kriteria
 test('validasi menolak 11 kriteria, 7 alternatif, kurang dari 2 item, nama duplikat, dan nilai di luar skala Saaty 1-9', function () {
     // 11 kriteria ditolak
     $kriteria11 = array_map(
-        fn ($i) => ['nama' => "Kriteria {$i}", 'jenis' => 'benefit'],
+        fn ($i) => ['nama' => "Kriteria {$i}"],
         range(1, 11)
     );
     $alternatif2 = [
@@ -148,8 +150,8 @@ test('validasi menolak 11 kriteria, 7 alternatif, kurang dari 2 item, nama dupli
 
     // 7 alternatif ditolak
     $kriteria2 = [
-        ['nama' => 'Biaya sewa', 'jenis' => 'cost'],
-        ['nama' => 'Aksesibilitas', 'jenis' => 'benefit'],
+        ['nama' => 'Biaya sewa'],
+        ['nama' => 'Aksesibilitas'],
     ];
     $alternatif7 = array_map(
         fn ($i) => ['nama' => "Lokasi {$i}"],
@@ -199,8 +201,8 @@ test('validasi menolak 11 kriteria, 7 alternatif, kurang dari 2 item, nama dupli
 test('output nama kriteria dan alternatif di-escape terhadap injeksi HTML XSS', function () {
     $response = $this->post('/hitung', [
         'kriteria' => [
-            ['nama' => '<script>alert("xss-krit")</script>Sewa', 'jenis' => 'cost'],
-            ['nama' => 'Pengunjung', 'jenis' => 'benefit'],
+            ['nama' => '<script>alert("xss-krit")</script>Sewa'],
+            ['nama' => 'Pengunjung'],
         ],
         'alternatif' => [
             ['nama' => '<img src=x onerror=alert(1)>Lokasi A'],

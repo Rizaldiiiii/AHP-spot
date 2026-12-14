@@ -23,7 +23,7 @@ Selesaikan konflik dari atas ke bawah — tingkat yang lebih tinggi selalu menan
 
 ## 2. Kesetiaan pada spesifikasi `[HARD]`
 
-- Setiap fitur KF-01–KF-10 di PRD harus bisa dijangkau dan terlihat di UI. Batas validasi (kriteria 2–10, alternatif 2–6, skala Saaty 1–9) tampil sebagai pesan inline; setiap nilai enum (Cost/Benefit, Konsisten/Tidak konsisten) punya tampilan yang dirancang.
+- Setiap fitur KF-01–KF-10 di PRD harus bisa dijangkau dan terlihat di UI. Batas validasi (kriteria 2–10, alternatif 2–6, skala Saaty 1–9) tampil sebagai pesan inline; setiap nilai enum (Konsisten/Tidak konsisten) punya tampilan yang dirancang.
 - Pakai kosakata domain dari spesifikasi kata demi kata: kriteria, alternatif, perbandingan berpasangan, bobot, λ maks, CI, CR, skor akhir, peringkat. Jangan mengganti istilah.
 - Jangan menciptakan entitas, field, endpoint, izin, atau aturan bisnis. Bila UI butuh sesuatu yang tidak didefinisikan spesifikasi (misalnya tombol salin hasil), rancang, tandai *diasumsikan*, dan cantumkan di Design Notes supaya engineer bisa memutuskan.
 - Tambahkan state standar yang biasanya luput — loading saat Hitung, empty (belum ada hasil), error (validasi dan CR diblokir), konfirmasi sebelum reset — dan tandai *ditambahkan (bukan di spesifikasi)* bila memang begitu.
@@ -54,7 +54,6 @@ Bila brief tidak menjawab, asumsikan, tulis asumsinya dalam satu baris, dan lanj
 ## 5. Komponen dan state `[DEFAULT]`
 
 - **Input nama kriteria/alternatif:** textbox berlabel jelas; pesan kesalahan inline di bawah field-nya; nilai yang sudah diisi tidak hilang saat validasi gagal.
-- **Dropdown jenis (Cost/Benefit):** dropdown biasa dengan dua pilihan; tampilkan arti singkatnya di samping (misalnya "Cost — lebih murah lebih disukai").
 - **Dropdown Saaty:** pilihan 1–9 dengan label singkat (1 Sama penting … 9 Mutlak lebih penting); sel kebalikan (1/n) tampil sebagai teks yang tidak bisa diubah, dengan warna yang berbeda supaya jelas itu otomatis.
 - **Tambah/hapus:** tombol tambah di akhir daftar; tombol hapus per baris; di batas (10 kriteria / 6 alternatif, atau 2 minimum) tombol dinonaktifkan dengan keterangan batasnya — jangan menghilangkan tombolnya diam-diam.
 - **Tombol Hitung:** tombol utama yang paling menonjol di halaman; saat menghitung tampilkan state loading dan nonaktifkan klik ganda.

@@ -146,7 +146,7 @@
                         Kelola Kriteria Penilaian
                     </h2>
                     <p class="font-inter mt-1 text-sm sm:text-base text-[#44403C]">
-                        Tentukan <strong>2 hingga 10 kriteria</strong> yang menjadi dasar pemilihan lokasi rumah makan beserta jenisnya (<em>Cost</em> atau <em>Benefit</em>).
+                        Tentukan <strong>2 hingga 10 kriteria</strong> yang menjadi dasar pemilihan lokasi rumah makan.
                     </p>
                 </div>
 
@@ -165,7 +165,7 @@
                                     </div>
 
                                     {{-- Input Nama Kriteria --}}
-                                    <div class="md:col-span-5">
+                                    <div class="md:col-span-9">
                                         <label
                                             class="block font-grotesk text-sm font-bold text-[#111111] mb-1"
                                             :for="'kriteria-nama-' + idx"
@@ -187,29 +187,6 @@
                                             x-show="galatKlien['kriteria_' + idx] || pesanGalatServer('kriteria.' + idx + '.nama')"
                                             x-text="galatKlien['kriteria_' + idx] || pesanGalatServer('kriteria.' + idx + '.nama')"
                                             class="font-inter mt-1.5 text-xs font-semibold text-[#DC2626]"
-                                        ></p>
-                                    </div>
-
-                                    {{-- Dropdown Jenis Cost / Benefit --}}
-                                    <div class="md:col-span-4">
-                                        <label
-                                            class="block font-grotesk text-sm font-bold text-[#111111] mb-1"
-                                            :for="'kriteria-jenis-' + idx"
-                                            x-text="'Jenis Kriteria ' + kodeKriteria(idx)"
-                                        ></label>
-                                        <select
-                                            :id="'kriteria-jenis-' + idx"
-                                            :name="'kriteria[' + idx + '][jenis]'"
-                                            x-model="krit.jenis"
-                                            @change="tandaiPerubahan('kriteria.' + idx + '.jenis')"
-                                            class="nb-select w-full"
-                                        >
-                                            <option value="cost">Cost (Biaya / Beban)</option>
-                                            <option value="benefit">Benefit (Manfaat / Keuntungan)</option>
-                                        </select>
-                                        <p
-                                            class="font-inter mt-1.5 text-xs text-[#44403C]"
-                                            x-text="keteranganJenis(krit.jenis)"
                                         ></p>
                                     </div>
 

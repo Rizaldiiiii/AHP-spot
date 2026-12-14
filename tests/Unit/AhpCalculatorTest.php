@@ -148,8 +148,8 @@ test('matriks 2x2 selalu konsisten dengan CR 0,0000 tanpa pembagian nol', functi
 
     $hasil = $calculator->hitung(
         [
-            ['nama' => 'Biaya sewa', 'jenis' => 'cost'],
-            ['nama' => 'Arus pengunjung', 'jenis' => 'benefit'],
+            ['nama' => 'Biaya sewa'],
+            ['nama' => 'Arus pengunjung'],
         ],
         [
             ['nama' => 'Lokasi A'],

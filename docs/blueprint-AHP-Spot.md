@@ -83,7 +83,7 @@ Setiap bagian memakai komponen Blade yang sama untuk matriks (lihat §4), supaya
 |---|---|---|
 | `routes/web.php` | 2 rute di §2 | Hanya pemetaan URI ke controller. Tidak ada logika hitung di sini. |
 | `AHPController` | `index()`, `hitung(HitungRequest)` | `index()` menyiapkan data contoh. `hitung()` memvalidasi lewat Form Request, memanggil `AhpCalculator`, lalu me-render view yang sama dengan hasil. Controller tetap tipis: tidak ada rumus AHP di sini. |
-| `HitungRequest` (Form Request) | Aturan validasi | Nama kriteria/alternatif wajib dan tidak kosong; nama alternatif unik; jumlah kriteria 2–10; jumlah alternatif 2–6; setiap sel atas diagonal wajib ada dan bernilai 1–9 (integer); jenis kriteria wajib `cost` atau `benefit`. Pesan kesalahan Bahasa Indonesia, menyebut nama field/matriks. |
+| `HitungRequest` (Form Request) | Aturan validasi | Nama kriteria/alternatif wajib dan tidak kosong; nama alternatif unik; jumlah kriteria 2–10; jumlah alternatif 2–6; setiap sel atas diagonal wajib ada dan bernilai 1–9 (integer). Pesan kesalahan Bahasa Indonesia, menyebut nama field/matriks. |
 | `AhpCalculator` (Service) | `hitungKriteria()`, `hitungAlternatif()`, `agregasi()`, `konsistensi()` | Satu-satunya tempat rumus AHP berada. Lihat §4. |
 | `AHPDataContoh` (config / class kecil) | Data contoh §2 PRD | Menyediakan 6 kriteria + 4 alternatif + seluruh matriks perbandingan data contoh, supaya `index()` dan `Muat data contoh` memakai sumber yang sama. Jangan menulis data contoh di dua tempat. |
 | Blade views | `ahp/index.blade.php` + komponen `matrix.blade.php`, `hasil.blade.php`, `dokumentasi.blade.php` | Tampilan satu halaman. Komponen matriks dipakai ulang untuk matriks kriteria dan tiap matriks alternatif. |
@@ -97,7 +97,7 @@ Semua rumus di sini **wajib** sama persis dengan PRD §4, Excel yang sudah diper
 
 ### 4.1 Masukan
 
-- Daftar kriteria: `[{nama, jenis: cost|benefit}]`, n = 2–10.
+- Daftar kriteria: `[{nama}]`, n = 2–10.
 - Daftar alternatif: `[{nama}]`, m = 2–6.
 - Matriks kriteria n×n (hanya segitiga atas yang dikirim pengguna; segitiga bawah dan diagonal dilengkapi server: kebalikan 1/n, diagonal 1).
 - Matriks alternatif per kriteria, masing-masing m×m (aturan yang sama).

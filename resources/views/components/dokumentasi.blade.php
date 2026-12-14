@@ -26,7 +26,7 @@
         <ol class="space-y-3 font-inter text-sm sm:text-base text-[#111111]">
             <li class="rounded-lg border-2 border-[#111111] bg-[#FFF6E9] p-4">
                 <strong class="font-grotesk">1. Penyusunan matriks perbandingan berpasangan (skala Saaty 1–9):</strong>
-                Sebanyak <strong>{{ count($hasil['bobot_kriteria']) }} kriteria</strong> dan <strong>{{ count($hasil['rekap_bobot_lokal']) }} alternatif</strong> dibandingkan berpasangan dengan diagonal bernilai <strong>1</strong> dan sel bawah diagonal bernilai kebalikan otomatis (<strong>1/n</strong>). Jenis kriteria <em>Cost</em> dan <em>Benefit</em> dicatat sebagai penjelas arah preferensi tanpa rumus inversi tambahan.
+                Sebanyak <strong>{{ count($hasil['bobot_kriteria']) }} kriteria</strong> dan <strong>{{ count($hasil['rekap_bobot_lokal']) }} alternatif</strong> dibandingkan berpasangan dengan diagonal bernilai <strong>1</strong> dan sel bawah diagonal bernilai kebalikan otomatis (<strong>1/n</strong>).
             </li>
 
             <li class="rounded-lg border-2 border-[#111111] bg-[#FFF6E9] p-4">

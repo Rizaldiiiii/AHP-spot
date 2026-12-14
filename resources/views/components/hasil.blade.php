@@ -260,9 +260,6 @@
                                     <th scope="col" class="px-3 py-2.5 text-left font-grotesk font-bold text-[#111111] border-b-2 border-[#111111]">
                                         Kriteria
                                     </th>
-                                    <th scope="col" class="px-3 py-2.5 text-left font-grotesk font-bold text-[#111111] border-b-2 border-[#111111]">
-                                        Jenis
-                                    </th>
                                     <th scope="col" class="px-3 py-2.5 text-right font-grotesk font-bold text-[#111111] border-b-2 border-[#111111]">
                                         Bobot
                                     </th>
@@ -277,18 +274,13 @@
                                         <td class="px-3 py-2.5 font-grotesk font-medium text-[#111111]">
                                             {{ $bk['nama'] }}
                                         </td>
-                                        <td class="px-3 py-2.5">
-                                            <span class="nb-badge {{ $bk['jenis'] === 'cost' ? 'bg-[#FFC7D1]' : 'bg-[#2DD4BF]' }} text-[#111111]">
-                                                {{ $bk['jenis'] === 'cost' ? 'Cost' : 'Benefit' }}
-                                            </span>
-                                        </td>
                                         <td class="px-3 py-2.5 text-right font-grotesk font-bold tabular-nums text-[#111111]">
                                             {{ $fmt($bk['bobot']) }}
                                         </td>
                                     </tr>
                                 @endforeach
                                 <tr class="bg-[#FDF0D5] font-bold">
-                                    <td colspan="3" class="px-3 py-2.5 font-grotesk font-bold text-[#111111]">
+                                    <td colspan="2" class="px-3 py-2.5 font-grotesk font-bold text-[#111111]">
                                         Total Bobot
                                     </td>
                                     <td class="px-3 py-2.5 text-right font-grotesk font-bold tabular-nums text-[#111111]">

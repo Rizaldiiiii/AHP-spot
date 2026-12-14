@@ -21,25 +21,12 @@
                     Bandingkan tingkat kepentingan kriteria pada <strong>baris</strong> terhadap kriteria pada <strong>kolom</strong> menggunakan skala Saaty 1–9.
                 </p>
             @else
-                <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-grotesk text-lg font-bold text-[#111111]">
-                        <span>Perbandingan Alternatif — </span>
-                        <span x-text="labelLengkapKriteria(kIdx)"></span>
-                    </h3>
-                    <span
-                        class="nb-badge"
-                        :class="krit.jenis === 'cost' ? 'bg-[#FFC7D1] text-[#111111]' : 'bg-[#2DD4BF] text-[#111111]'"
-                    >
-                        <span x-text="krit.jenis === 'cost' ? 'Cost' : 'Benefit'"></span>
-                    </span>
-                </div>
+                <h3 class="font-grotesk text-lg font-bold text-[#111111]">
+                    <span>Perbandingan Alternatif — </span>
+                    <span x-text="labelLengkapKriteria(kIdx)"></span>
+                </h3>
                 <p class="font-inter mt-1 text-sm text-[#44403C]">
-                    <span x-show="krit.jenis === 'cost'">
-                        Kriteria <strong>Cost</strong>: beri nilai lebih tinggi pada alternatif lokasi yang memiliki beban/biaya <strong>lebih rendah atau lebih menguntungkan</strong>.
-                    </span>
-                    <span x-show="krit.jenis !== 'cost'">
-                        Kriteria <strong>Benefit</strong>: beri nilai lebih tinggi pada alternatif lokasi yang memiliki manfaat/nilai <strong>lebih tinggi atau lebih unggul</strong>.
-                    </span>
+                    Beri nilai lebih tinggi pada alternatif lokasi yang lebih disukai untuk kriteria ini menggunakan skala Saaty 1–9.
                 </p>
             @endif
         </div>

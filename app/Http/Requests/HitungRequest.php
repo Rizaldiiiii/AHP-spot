@@ -25,9 +25,6 @@ class HitungRequest extends FormRequest
                     'nama' => is_array($item) && isset($item['nama']) && is_string($item['nama'])
                         ? trim($item['nama'])
                         : '',
-                    'jenis' => is_array($item) && isset($item['jenis']) && is_string($item['jenis'])
-                        ? strtolower(trim($item['jenis']))
-                        : '',
                 ];
             }
             $this->merge(['kriteria' => $kriteriaBersih]);
@@ -55,7 +52,6 @@ class HitungRequest extends FormRequest
         return [
             'kriteria' => ['required', 'array', 'min:2', 'max:10'],
             'kriteria.*.nama' => ['required', 'string', 'max:100'],
-            'kriteria.*.jenis' => ['required', 'string', 'in:cost,benefit'],
             'alternatif' => ['required', 'array', 'min:2', 'max:6'],
             'alternatif.*.nama' => ['required', 'string', 'max:100'],
             'matriks_kriteria' => ['required', 'array'],
@@ -96,7 +92,6 @@ class HitungRequest extends FormRequest
                 foreach ($kriteria as $idx => $k) {
                     $kode = 'C' . ($idx + 1);
                     $nama = is_array($k) ? ($k['nama'] ?? '') : '';
-                    $jenis = is_array($k) ? ($k['jenis'] ?? '') : '';
 
                     if ($nama === '') {
                         $validator->errors()->forget("kriteria.{$idx}.nama");
@@ -109,14 +104,6 @@ class HitungRequest extends FormRequest
                         $validator->errors()->add(
                             "kriteria.{$idx}.nama",
                             "Nama kriteria {$kode} maksimal 100 karakter."
-                        );
-                    }
-
-                    if (! in_array($jenis, ['cost', 'benefit'], true)) {
-                        $validator->errors()->forget("kriteria.{$idx}.jenis");
-                        $validator->errors()->add(
-                            "kriteria.{$idx}.jenis",
-                            "Jenis kriteria {$kode} wajib dipilih antara Cost atau Benefit."
                         );
                     }
                 }

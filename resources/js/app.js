@@ -105,7 +105,6 @@ Alpine.data('ahpSpotApp', (konfigurasi) => ({
         this.kriteria = daftarKrit.map((k) => ({
             uid: this.buatUid(),
             nama: k.nama ?? '',
-            jenis: k.jenis === 'cost' ? 'cost' : 'benefit',
         }));
 
         this.alternatif = daftarAlt.map((a) => ({
@@ -171,12 +170,6 @@ Alpine.data('ahpSpotApp', (konfigurasi) => ({
         return nama ? `A${idx + 1} ${nama}` : `A${idx + 1} (Belum diberi nama)`;
     },
 
-    keteranganJenis(jenis) {
-        return jenis === 'cost'
-            ? 'Cost — beban/biaya lebih rendah lebih disukai'
-            : 'Benefit — nilai/manfaat lebih tinggi lebih disukai';
-    },
-
     infoKebalikanKriteria(baris, kolom) {
         const nilaiAtas = this.matriksKriteria[kolom]?.[baris] || '1';
         return PETA_KEBALIKAN[nilaiAtas] || { pecahan: '1', desimal: '1,0000' };
@@ -200,7 +193,6 @@ Alpine.data('ahpSpotApp', (konfigurasi) => ({
         this.kriteria.push({
             uid: this.buatUid(),
             nama: '',
-            jenis: 'benefit',
         });
 
         for (let i = 0; i < nLama; i++) {

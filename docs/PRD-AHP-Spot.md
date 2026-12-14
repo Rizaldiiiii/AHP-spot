@@ -52,14 +52,14 @@ Sumber bukti utama adalah file Excel `Pemilihan_Rumah_Makan_Menggunakan_Perhitun
 
 **Isi Excel (data contoh, sudah diperbaiki):**
 
-| Kode | Kriteria | Jenis |
-|---|---|---|
-| C1 | Biaya sewa | Cost |
-| C2 | Arus pengunjung | Benefit |
-| C3 | Aksesibilitas | Benefit |
-| C4 | Tingkat persaingan | Cost |
-| C5 | Visibilitas lokasi | Benefit |
-| C6 | Fasilitas pendukung | Benefit |
+| Kode | Kriteria |
+|---|---|
+| C1 | Biaya sewa |
+| C2 | Arus pengunjung |
+| C3 | Aksesibilitas |
+| C4 | Tingkat persaingan |
+| C5 | Visibilitas lokasi |
+| C6 | Fasilitas pendukung |
 
 | Kode | Alternatif |
 |---|---|
@@ -73,7 +73,7 @@ Sumber bukti utama adalah file Excel `Pemilihan_Rumah_Makan_Menggunakan_Perhitun
 - Semua angka awal di Excel adalah **data dummy** (tertulis di sheet Petunjuk) dan wajib diganti hasil wawancara/observasi bila dipakai untuk keputusan nyata. Sistem ini memakai data itu hanya sebagai **data contoh yang sudah terisi saat pertama dibuka**, supaya pengguna langsung melihat cara kerjanya.
 - Audit Muse 2026-11-27 menemukan 7 matriks perbandingan di Excel semuanya resiprokal, diagonal 1, dan konsisten (CR kriteria 0,0332; CR alternatif 0,0045–0,0364), tetapi sheet Hasil-nya rusak dan sudah diperbaiki Aldi pada 2026-11-28 (terverifikasi: skor akhir benar). Bukti hitung manual lengkap ada di `Perhitungan-Manual-AHP-Pemilihan-Lokasi-Rumah-Makan.md`.
 - **Skor akhir yang benar dari data contoh** (metode normalisasi kolom + rata-rata baris, sama dengan Excel): A2 Dekat perkantoran **0,3157** (peringkat 1), A3 Dekat kampus **0,2725** (2), A1 Tepi jalan raya kota **0,2494** (3), A4 Dekat rumah sakit **0,1623** (4). Bobot kriteria: C1 0,3655, C2 0,2116, C3 0,1678, C5 0,1151, C4 0,0823, C6 0,0577. Sistem yang dibangun **wajib** menghasilkan angka yang sama bila diisi data contoh ini — ini adalah uji penerimaan paling penting (lihat KF-05 dan §10).
-- Untuk kriteria cost (C1, C4), perbandingan dibuat berdasarkan preferensi: lokasi yang lebih murah / lebih sedikit pesaing mendapat nilai preferensi lebih tinggi. Jangan memasukkan angka biaya mentah langsung sebagai bobot AHP.
+- Perbandingan berpasangan dibuat langsung berdasarkan preferensi: misalnya lokasi yang lebih murah atau lebih sedikit pesaing mendapat nilai preferensi lebih tinggi. Jangan memasukkan angka biaya mentah langsung sebagai bobot AHP.
 
 ---
 
@@ -81,7 +81,7 @@ Sumber bukti utama adalah file Excel `Pemilihan_Rumah_Makan_Menggunakan_Perhitun
 
 Satu peran saja: **Pengguna (publik, tanpa login)**. Semua orang bisa membuka, mengisi, menghitung, dan membaca dokumentasi. Tidak ada peran lain, tidak ada halaman admin, tidak ada pembatasan berdasarkan siapa yang membuka.
 
-Cara pakai normal (alur bahagia): buka satu halaman → lihat data contoh sudah terisi → ubah nama/jenis kriteria dan nama alternatif bila perlu, tambah/kurangi sampai jumlah yang diinginkan → isi perbandingan berpasangan skala 1–9 → tekan Hitung → lihat bobot, CR, skor akhir, dan peringkat → buka dokumentasi perhitungan (ringkas dulu, detail bila mau) → ubah perbandingan bila CR tidak konsisten dan hitung ulang.
+Cara pakai normal (alur bahagia): buka satu halaman → lihat data contoh sudah terisi → ubah nama kriteria dan nama alternatif bila perlu, tambah/kurangi sampai jumlah yang diinginkan → isi perbandingan berpasangan skala 1–9 → tekan Hitung → lihat bobot, CR, skor akhir, dan peringkat → buka dokumentasi perhitungan (ringkas dulu, detail bila mau) → ubah perbandingan bila CR tidak konsisten dan hitung ulang.
 
 ---
 
@@ -100,17 +100,17 @@ Sistem ini memakai **AHP konvensional** (Analytical Hierarchy Process, Saaty), t
 
 - **Kasus khusus n = 2:** RI = 0 sehingga CR tidak terdefinisi. Sistem menganggap matriks 2×2 **selalu konsisten** (CR ditampilkan 0,0000) dan tidak memblokir. Ini bukan pengecualian diam-diam — tampilkan keterangan itu di samping nilai CR bila n = 2.
 - **Agregasi skor akhir:** skor alternatif = Σ (bobot kriteria × bobot lokal alternatif pada kriteria itu). Peringkat diurutkan dari skor tertinggi. Tidak ada pembulatan yang mengubah peringkat: tampilkan 4 desimal, hitung dengan presisi penuh di balik layar.
-- **Jenis kriteria (Cost/Benefit):** jenis hanya dicatat sebagai informasi dan dipakai di dokumentasi perhitungan (menjelaskan arah preferensi). Perbandingan berpasangan sendiri sudah dibuat berdasarkan preferensi (lebih murah / lebih sedikit pesaing = lebih diprioritaskan), jadi tidak ada rumus inversi tambahan di dalam perhitungan. Jangan menambahkan rumus cost/benefit lain di luar yang tertulis di sini.
+- **Tanpa jenis kriteria:** dalam AHP konvensional tidak ada klasifikasi jenis kriteria. Perbandingan berpasangan dibuat langsung berdasarkan preferensi (misalnya lokasi lebih murah atau lebih sedikit pesaing langsung diberi nilai preferensi lebih tinggi), tanpa rumus inversi tambahan di dalam perhitungan.
 
 ---
 
 ## 5. Daftar Fitur (KF)
 
-### KF-01 — Kelola kriteria (nama + jenis Cost/Benefit)
+### KF-01 — Kelola kriteria (nama)
 
-Pengguna menulis nama kriteria di textbox dan memilih jenisnya dari dropdown **Cost** atau **Benefit**. Jumlah kriteria **minimal 2, maksimal 10**. Default saat pertama dibuka: 6 kriteria dari data contoh (§2). Menambah kriteria menambah satu kolom di matriks kriteria dan satu matriks alternatif baru (satu per kriteria). Menghapus kriteria menghapus kolom dan matriksnya, dan menghapus perbandingan yang terkait.
+Pengguna menulis nama kriteria di textbox. Jumlah kriteria **minimal 2, maksimal 10**. Default saat pertama dibuka: 6 kriteria dari data contoh (§2). Menambah kriteria menambah satu kolom di matriks kriteria dan satu matriks alternatif baru (satu per kriteria). Menghapus kriteria menghapus kolom dan matriksnya, dan menghapus perbandingan yang terkait.
 
-Kriteria penerimaan: nama kriteria tidak boleh kosong; jenis wajib dipilih; jumlah di luar 2–10 ditolak dengan pesan yang jelas; perubahan nama langsung tercermin di semua label matriks dan hasil tanpa perlu muat ulang halaman secara manual (bila memakai Alpine.js, perbarui state-nya).
+Kriteria penerimaan: nama kriteria tidak boleh kosong; jumlah di luar 2–10 ditolak dengan pesan yang jelas; perubahan nama langsung tercermin di semua label matriks dan hasil tanpa perlu muat ulang halaman secara manual (bila memakai Alpine.js, perbarui state-nya).
 
 ### KF-02 — Kelola alternatif (nama)
 

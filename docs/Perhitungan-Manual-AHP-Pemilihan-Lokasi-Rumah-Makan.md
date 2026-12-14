@@ -9,14 +9,14 @@
 
 ## Kriteria dan alternatif
 
-| Kode | Kriteria | Jenis |
-|---|---|---|
-| C1 | Biaya sewa | Cost |
-| C2 | Arus pengunjung | Benefit |
-| C3 | Aksesibilitas | Benefit |
-| C4 | Tingkat persaingan | Cost |
-| C5 | Visibilitas lokasi | Benefit |
-| C6 | Fasilitas pendukung | Benefit |
+| Kode | Kriteria |
+|---|---|
+| C1 | Biaya sewa |
+| C2 | Arus pengunjung |
+| C3 | Aksesibilitas |
+| C4 | Tingkat persaingan |
+| C5 | Visibilitas lokasi |
+| C6 | Fasilitas pendukung |
 
 | Kode | Alternatif |
 |---|---|
@@ -25,7 +25,7 @@
 | A3 | Dekat kampus |
 | A4 | Dekat rumah sakit |
 
-Untuk kriteria cost (C1, C4), perbandingan sudah dibuat berdasarkan preferensi: lokasi yang lebih murah / lebih sedikit pesaing mendapat nilai preferensi lebih tinggi. Jangan memasukkan angka biaya mentah langsung sebagai bobot AHP.
+Untuk kriteria seperti biaya sewa (C1) dan tingkat persaingan (C4), perbandingan sudah dibuat berdasarkan preferensi: lokasi yang lebih murah / lebih sedikit pesaing mendapat nilai preferensi lebih tinggi. Jangan memasukkan angka biaya mentah langsung sebagai bobot AHP.
 
 Rumus yang dipakai di setiap matriks: bobot = rata-rata baris matriks ternormalisasi; λ maks = Σ (jumlah kolom × bobot); CI = (λ maks − n) / (n − 1); CR = CI / RI. Konsisten bila CR ≤ 0,10. RI n=6 adalah 1,24; RI n=4 adalah 0,90. Selisih 0,0001–0,0003 pada penjumlahan akhir wajar karena angka di bawah sudah dibulatkan 4 desimal.
 

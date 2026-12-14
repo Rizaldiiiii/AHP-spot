@@ -49,7 +49,7 @@ final class AhpDataContoh
      * Data contoh resmi PRD §2 dan dokumen Perhitungan Manual AHP.
      *
      * @return array{
-     *     kriteria: array<int, array{nama: string, jenis: string}>,
+     *     kriteria: array<int, array{nama: string}>,
      *     alternatif: array<int, array{nama: string}>,
      *     matriks_kriteria: array<int, array<int, string>>,
      *     matriks_alternatif: array<int, array<int, array<int, string>>>
@@ -69,7 +69,7 @@ final class AhpDataContoh
      * Data kosong minimum untuk aksi Reset (2 kriteria kosong, 2 alternatif kosong).
      *
      * @return array{
-     *     kriteria: array<int, array{nama: string, jenis: string}>,
+     *     kriteria: array<int, array{nama: string}>,
      *     alternatif: array<int, array{nama: string}>,
      *     matriks_kriteria: array<int, array<int, string>>,
      *     matriks_alternatif: array<int, array<int, array<int, string>>>
@@ -79,8 +79,8 @@ final class AhpDataContoh
     {
         return [
             'kriteria' => [
-                ['nama' => '', 'jenis' => 'benefit'],
-                ['nama' => '', 'jenis' => 'benefit'],
+                ['nama' => ''],
+                ['nama' => ''],
             ],
             'alternatif' => [
                 ['nama' => ''],
@@ -97,17 +97,17 @@ final class AhpDataContoh
     }
 
     /**
-     * @return array<int, array{nama: string, jenis: string}>
+     * @return array<int, array{nama: string}>
      */
     public static function kriteria(): array
     {
         return [
-            ['nama' => 'Biaya sewa', 'jenis' => 'cost'],
-            ['nama' => 'Arus pengunjung', 'jenis' => 'benefit'],
-            ['nama' => 'Aksesibilitas', 'jenis' => 'benefit'],
-            ['nama' => 'Tingkat persaingan', 'jenis' => 'cost'],
-            ['nama' => 'Visibilitas lokasi', 'jenis' => 'benefit'],
-            ['nama' => 'Fasilitas pendukung', 'jenis' => 'benefit'],
+            ['nama' => 'Biaya sewa'],
+            ['nama' => 'Arus pengunjung'],
+            ['nama' => 'Aksesibilitas'],
+            ['nama' => 'Tingkat persaingan'],
+            ['nama' => 'Visibilitas lokasi'],
+            ['nama' => 'Fasilitas pendukung'],
         ];
     }
 
